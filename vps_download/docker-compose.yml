@@ -1,0 +1,54 @@
+# =========================================================================
+# Skills Connect (v2.2) — VPS Download Track (vps_download)
+# Services: Download & Releases Server + Caddy
+# =========================================================================
+
+version: "3.8"
+
+networks:
+  skills_vpc_net:
+    driver: bridge
+    internal: false
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+services:
+  # 1. Download & Release Server (Port 8003)
+  downloadserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: sc_downloadserver
+    restart: unless-stopped
+    command: ["python", "downloadserver/download_server.py"]
+    environment:
+      DOWNLOAD_SERVER_PORT: 8003
+      RELEASES_DIR: releases
+    volumes:
+      - ./downloadserver/releases:/app/downloadserver/releases:ro
+    ports:
+      - "127.0.0.1:8003:8003"
+    networks:
+      - skills_vpc_net
+
+  # 2. Caddy Edge Reverse Proxy (Automatic HTTPS, Let's Encrypt TLS)
+  caddy:
+    image: caddy:2-alpine
+    container_name: sc_caddy_dl
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN_DL: ${DOMAIN_DL:-dl.yourdomain.com}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@yourdomain.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - downloadserver
+    networks:
+      - skills_vpc_net
