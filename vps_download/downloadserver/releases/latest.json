@@ -1,6 +1,7 @@
 {
+  "app": "satlibskill",
   "version": "2.2.0",
-  "filename": "SkillsConnect_v2.2.0.zip",
-  "sha256": "effa985892251b675ef05d1882eb5dd4947eb5f66ad667800e109b6158e657f4",
-  "size_bytes": 14181904
+  "filename": "satlibskill_latest.zip",
+  "sha256": "283daca9372ed420e10bf5fb774b6f96a454d832ab1feea61482b58be6263840",
+  "size_bytes": 14406373
 }

@@ -1,25 +1,19 @@
-# =========================================================================
-# Skills Connect (v2.2) — VPS Download Server Container Image
-# Service: Download & Release Server (8003)
-# =========================================================================
-
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy Download Server codebase and release assets
 COPY downloadserver/ ./downloadserver/
+RUN mkdir -p downloadserver/releases && \
+    curl -fsSL "https://github.com/Satourihassene/my-download-server/releases/download/v2.2.0/satlibskill_latest.zip" -o downloadserver/releases/satlibskill_latest.zip && \
+    echo "283daca9372ed420e10bf5fb774b6f96a454d832ab1feea61482b58be6263840  downloadserver/releases/satlibskill_latest.zip" | sha256sum -c -
 
-# Default entrypoint
 CMD ["python", "downloadserver/download_server.py"]
