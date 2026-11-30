@@ -14,6 +14,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY downloadserver/ ./downloadserver/
 RUN mkdir -p downloadserver/releases && \
     curl -fsSL "https://github.com/Satourihassene/my-download-server/releases/download/v2.2.0/satlibskill_latest.zip" -o downloadserver/releases/satlibskill_latest.zip && \
-    echo "714f1fbfd9c174227a3ed7e7b8b5efef1910e449bbe89100fa81ab40aa6238f0  downloadserver/releases/satlibskill_latest.zip" | sha256sum -c -
+    echo "34c2832df27104267b372de3582571d2770af5a95ce41fd8e718fb33756f7204  downloadserver/releases/satlibskill_latest.zip" | sha256sum -c -
 
 CMD ["python", "downloadserver/download_server.py"]
