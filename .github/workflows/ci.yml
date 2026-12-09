@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r vps_download/requirements.txt cryptography
+      - name: Syntax check
+        run: python -m py_compile vps_download/downloadserver/download_server.py
+      - name: Verify manifest schema and Ed25519 signature
+        run: |
+          python - <<'EOF'
+          import json, pathlib
+          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+          manifest = json.loads(pathlib.Path("vps_download/downloadserver/releases/latest.json").read_text(encoding="utf-8"))
+          required = [
+              "version", "download_url", "sha256", "size_bytes",
+              "critical", "min_required_version", "signature_alg", "ed25519_sig"
+          ]
+          for k in required:
+              assert k in manifest, f"Missing key: {k}"
+          assert manifest["signature_alg"] == "ed25519"
+          pub_hex = pathlib.Path("vps_download/downloadserver/ed25519_public.hex").read_text(encoding="utf-8").strip()
+          pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
+          msg = f"satlibskill-v1|{manifest['version']}|{int(manifest['size_bytes'])}|{str(manifest['sha256']).lower()}".encode("utf-8")
+          pub.verify(bytes.fromhex(manifest["ed25519_sig"]), msg)
+          print("CI_MANIFEST_AND_ED25519_OK")
+          EOF
