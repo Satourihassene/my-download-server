@@ -1,7 +1,9 @@
 {
   "app": "satlibskill",
-  "version": "2.2.0",
+  "version": "2.3.0",
+  "critical": true,
+  "min_required_version": "2.3.0",
   "filename": "satlibskill_latest.zip",
-  "sha256": "a5bf87a6f41ea4bd2eb40536a7ba010c7580774aa697a8e05850c9c1dee5afc7",
-  "size_bytes": 18224692
+  "sha256": "b22eaeabdaff205074dab78a6f4954ae438693c60ace158fc34e285df60d2e56",
+  "size_bytes": 18239978
 }

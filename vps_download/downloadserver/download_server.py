@@ -5,7 +5,7 @@ import pathlib
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 
-app = FastAPI(title="satlibskill Download Server", version="2.2.0")
+app = FastAPI(title="satlibskill Download Server", version="2.3.0")
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 RELEASES_DIR = BASE_DIR / "releases"
@@ -26,7 +26,9 @@ def _load_manifest() -> dict:
     raw = zip_path.read_bytes()
     return {
         "app": "satlibskill",
-        "version": "2.2.0",
+        "version": "2.3.0",
+        "critical": True,
+        "min_required_version": "2.3.0",
         "filename": "satlibskill_latest.zip",
         "sha256": hashlib.sha256(raw).hexdigest(),
         "size_bytes": len(raw),
@@ -49,7 +51,9 @@ def get_latest_release(request: Request):
     filename = manifest.get("filename", "satlibskill_latest.zip")
     return {
         "app": manifest.get("app", "satlibskill"),
-        "version": manifest.get("version", "2.2.0"),
+        "version": manifest.get("version", "2.3.0"),
+        "critical": bool(manifest.get("critical", False)),
+        "min_required_version": manifest.get("min_required_version", manifest.get("version", "2.3.0")),
         "filename": filename,
         "download_url": f"{base_url}/downloads/{filename}",
         "sha256": manifest["sha256"],
