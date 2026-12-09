@@ -4,6 +4,9 @@
   "critical": true,
   "min_required_version": "2.4.0",
   "filename": "satlibskill_latest.zip",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v2.4.0/satlibskill_latest.zip",
+  "size_bytes": 18243323,
   "sha256": "1663828e2e6fbb590c67aa4177d109d8e186544da8de7b4e033317976feb6d45",
-  "size_bytes": 18243323
+  "signature_alg": "ed25519",
+  "ed25519_sig": "25879a57cd28a7bf5ab0007842d1a0d27b26804a9ee82fc03505cdee630fde12e9a22e4424edab000e52e25300fa16144ad0f170b3423945b813562c01481a0a"
 }

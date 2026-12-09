@@ -4,16 +4,12 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY downloadserver/ ./downloadserver/
-RUN mkdir -p downloadserver/releases && \
-    curl -fsSL "https://github.com/Satourihassene/my-download-server/releases/download/v2.4.0/satlibskill_latest.zip" -o downloadserver/releases/satlibskill_latest.zip && \
-    echo "1663828e2e6fbb590c67aa4177d109d8e186544da8de7b4e033317976feb6d45  downloadserver/releases/satlibskill_latest.zip" | sha256sum -c -
+RUN python -c 'import hashlib, json, pathlib, urllib.request; m = json.loads(pathlib.Path("downloadserver/releases/latest.json").read_text(encoding="utf-8")); url = m.get("download_url") or f"https://github.com/Satourihassene/my-download-server/releases/download/v{m[\"version\"]}/{m[\"filename\"]}"; out = pathlib.Path("downloadserver/releases") / m["filename"]; out.parent.mkdir(parents=True, exist_ok=True); urllib.request.urlretrieve(url, out); raw = out.read_bytes(); assert len(raw) == int(m["size_bytes"]), f"size mismatch: {len(raw)} != {m[\"size_bytes\"]}"; digest = hashlib.sha256(raw).hexdigest().lower(); assert digest == m["sha256"].lower(), f"sha256 mismatch: {digest}"; print(f"Verified {m[\"filename\"]} ({len(raw)} bytes, sha256={digest[:12]}...)")'
 
 CMD ["python", "downloadserver/download_server.py"]
