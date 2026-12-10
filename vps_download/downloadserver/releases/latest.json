@@ -1,12 +1,12 @@
 {
   "app": "satlibskill",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "critical": true,
-  "min_required_version": "3.0.0",
+  "min_required_version": "3.0.1",
   "filename": "satlibskill_latest.zip",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.0.0/satlibskill_latest.zip",
-  "size_bytes": 53470507,
-  "sha256": "3d127d64956a56ad67108a4ae56a8a6d54e6eefbc7fd35be2133bd62d4a584f3",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.0.1/satlibskill_latest.zip",
+  "size_bytes": 53471568,
+  "sha256": "2b796b346536978a44fe16ef08a76ce60418b0fec9bb8268b5c776d18a8d5821",
   "signature_alg": "ed25519",
-  "ed25519_sig": "fa7a57512f283683a5ab0cbc81c668f601b64fd822a817022ac6168d83f3deac53c7cde504d7bb6c6e9347a97539ebad729463d51f84732baca45e2e508ac503"
+  "ed25519_sig": "126d5fcbc16db611418f2b2d7c68ee5a493d2c6e5d7c2d0e0b4d142bd10e3bbae9528e9fb1272436883a3f7e746dabda2fcbcfc990a9cb7e4a1535c3334e150d"
 }
