@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.2",
-  "min_required_version": "3.1.2",
+  "version": "3.1.3",
+  "min_required_version": "3.1.3",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.2: Resumable HTTP Range downloads into models/.tmp, redirect host verification, non-locking ModelOnlySync fallback, and pre-placed GGUF validation.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.2/satlibskill_latest.zip",
-  "sha256": "521908c3e543c73ab195e0e7f59336b032d3f76fded6fcb4c56b514436166574",
-  "size_bytes": 53496493,
+  "release_notes": "v3.1.3: Strictly portable models/ and models/.tmp/, always-offered Download satlib-agent (Recommended), and non-blocking Skip & Use App before and mid-download.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.3/satlibskill_latest.zip",
+  "sha256": "9d7308b23ed2d035a70adcd028952f15f2c112a098a83d7d673bde1762c95a92",
+  "size_bytes": 53497451,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,5 +33,5 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "6ed6d4101359c817d7f52eb03415faae08b0ded31c5b61770200ae1b205824c173092eae411e777ec59151f309a71bd78bb79374e2bfe07f3efc91dcafcd070b"
+  "ed25519_sig": "7f90eb482409bdcf01250869ce63947a97d1eba63ddd5175b1a78cdb1d68ac53e38fab12676306e38a87d49744e5751a1149d1fe02624bc86ad5dbc4431c2e00"
 }
