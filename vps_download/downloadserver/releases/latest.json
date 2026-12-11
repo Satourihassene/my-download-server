@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.1",
-  "min_required_version": "3.1.1",
+  "version": "3.1.2",
+  "min_required_version": "3.1.2",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.1: Automatic ModelOnlySync when base model/LoRA is missing, QStorageInfo disk-space guard, and one-click Install satlib-agent button in Prompt Studio.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.1/satlibskill_latest.zip",
-  "sha256": "7924b8e8abc4cd2464fcae005beef93acf9430e3b14ebb375cb1517ff6b3b35b",
-  "size_bytes": 53493370,
+  "release_notes": "v3.1.2: Resumable HTTP Range downloads into models/.tmp, redirect host verification, non-locking ModelOnlySync fallback, and pre-placed GGUF validation.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.2/satlibskill_latest.zip",
+  "sha256": "521908c3e543c73ab195e0e7f59336b032d3f76fded6fcb4c56b514436166574",
+  "size_bytes": 53496493,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,5 +33,5 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "9b17b7dda74008254bd3de6ed8f157a63efb7a356909f032b3a988c8fe8aa34bff53aff76cce8d66de7210f71f4e4afff0b2d6ddc345a00d814068526ef6df04"
+  "ed25519_sig": "6ed6d4101359c817d7f52eb03415faae08b0ded31c5b61770200ae1b205824c173092eae411e777ec59151f309a71bd78bb79374e2bfe07f3efc91dcafcd070b"
 }
