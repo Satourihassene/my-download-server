@@ -1,12 +1,35 @@
 {
-  "app": "satlibskill",
-  "version": "3.0.1",
+  "version": "3.1.0",
+  "min_required_version": "3.1.0",
   "critical": true,
-  "min_required_version": "3.0.1",
-  "filename": "satlibskill_latest.zip",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.0.1/satlibskill_latest.zip",
-  "size_bytes": 53471568,
-  "sha256": "2b796b346536978a44fe16ef08a76ce60418b0fec9bb8268b5c776d18a8d5821",
+  "release_notes": "v3.1.0: Hard Private/Global memory isolation, 2-Layer satlib-agent (immutable base + updatable LoRA adapter), Prompt Studio Task Context & dual AgentMode.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.0/satlibskill_latest.zip",
+  "sha256": "889e3f696590390f763cbc18daebac6dc4720e1ecb72ad88054174e4c242afa5",
+  "size_bytes": 53486444,
+  "agent_model": {
+    "model_id": "satlib-agent",
+    "model_version": "1.0.0",
+    "target_filename": "satlib-agent.gguf",
+    "extracted_size_bytes": 3106738272,
+    "extracted_sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "compression": "gzip",
+    "parts": [
+      {
+        "name": "satlib-agent-v1.0.0.pkg.part1",
+        "url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.0/satlib-agent-v1.0.0.pkg.part1",
+        "sha256": "82edb001a552c078e00c35cce4f1b4704d10da9633011214c9d500a8a40cc3fc",
+        "size_bytes": 1505288103
+      },
+      {
+        "name": "satlib-agent-v1.0.0.pkg.part2",
+        "url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.0/satlib-agent-v1.0.0.pkg.part2",
+        "sha256": "14ee9e9b9e3dab02c16cc18203f869475b0de7d2a0b99fa5b0f000c7aa792c18",
+        "size_bytes": 1505286056
+      }
+    ],
+    "ed25519_signature": "bd17bdedee2a95abeefc5e546fa0309005bf8579e34522da209e3853edb0b14275a17ad3eb1a57a6043168c3f7f184dde8b35429c33acb1d7bdd722d66f50d00"
+  },
+  "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "126d5fcbc16db611418f2b2d7c68ee5a493d2c6e5d7c2d0e0b4d142bd10e3bbae9528e9fb1272436883a3f7e746dabda2fcbcfc990a9cb7e4a1535c3334e150d"
+  "ed25519_sig": "38fd492f0b136d5350f03f680d3bd5021ecc7a632582f4998e24734ffdcba6b5c53bbc390880e815c45c277034e8950bba200f48f3c8fb50cc331cfb108f5a08"
 }
