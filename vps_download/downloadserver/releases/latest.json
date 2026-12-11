@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.0",
-  "min_required_version": "3.1.0",
+  "version": "3.1.1",
+  "min_required_version": "3.1.1",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.0: Hard Private/Global memory isolation, 2-Layer satlib-agent (immutable base + updatable LoRA adapter), Prompt Studio Task Context & dual AgentMode.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.0/satlibskill_latest.zip",
-  "sha256": "889e3f696590390f763cbc18daebac6dc4720e1ecb72ad88054174e4c242afa5",
-  "size_bytes": 53486444,
+  "release_notes": "v3.1.1: Automatic ModelOnlySync when base model/LoRA is missing, QStorageInfo disk-space guard, and one-click Install satlib-agent button in Prompt Studio.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.1/satlibskill_latest.zip",
+  "sha256": "7924b8e8abc4cd2464fcae005beef93acf9430e3b14ebb375cb1517ff6b3b35b",
+  "size_bytes": 53493370,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,5 +33,5 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "38fd492f0b136d5350f03f680d3bd5021ecc7a632582f4998e24734ffdcba6b5c53bbc390880e815c45c277034e8950bba200f48f3c8fb50cc331cfb108f5a08"
+  "ed25519_sig": "9b17b7dda74008254bd3de6ed8f157a63efb7a356909f032b3a988c8fe8aa34bff53aff76cce8d66de7210f71f4e4afff0b2d6ddc345a00d814068526ef6df04"
 }
