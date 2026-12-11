@@ -1,0 +1,96 @@
+name: Publish Base Agent Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Target GitHub Release tag"
+        required: true
+        default: "v3.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-upload-base:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download, compress, split, verify, and upload satlib-agent base
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+          EXPECTED_SIZE: "3106738272"
+          EXPECTED_SHA: "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8"
+          SOURCE_URL: "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf"
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/agent_build
+          cd /tmp/agent_build
+
+          echo "Downloading verified base GGUF..."
+          curl -fSL --retry 5 --retry-delay 3 -o satlib-agent.gguf "$SOURCE_URL"
+
+          ACTUAL_SIZE=$(stat -c%s satlib-agent.gguf)
+          ACTUAL_SHA=$(sha256sum satlib-agent.gguf | awk '{print $1}')
+          echo "ACTUAL_SIZE=$ACTUAL_SIZE"
+          echo "ACTUAL_SHA=$ACTUAL_SHA"
+          test "$ACTUAL_SIZE" = "$EXPECTED_SIZE"
+          test "$ACTUAL_SHA" = "$EXPECTED_SHA"
+
+          echo "Compressing with gzip -1..."
+          gzip -1 -c satlib-agent.gguf > satlib-agent-v1.0.0.gguf.gz
+          GZ_SIZE=$(stat -c%s satlib-agent-v1.0.0.gguf.gz)
+          SPLIT_BYTES=$(( (GZ_SIZE / 2) + 1024 ))
+          echo "GZ_SIZE=$GZ_SIZE SPLIT_BYTES=$SPLIT_BYTES"
+
+          split -b "$SPLIT_BYTES" -d -a 1 satlib-agent-v1.0.0.gguf.gz part_
+          mv part_0 satlib-agent-v1.0.0.pkg.part1
+          mv part_1 satlib-agent-v1.0.0.pkg.part2
+
+          P1_SIZE=$(stat -c%s satlib-agent-v1.0.0.pkg.part1)
+          P1_SHA=$(sha256sum satlib-agent-v1.0.0.pkg.part1 | awk '{print $1}')
+          P2_SIZE=$(stat -c%s satlib-agent-v1.0.0.pkg.part2)
+          P2_SHA=$(sha256sum satlib-agent-v1.0.0.pkg.part2 | awk '{print $1}')
+
+          test "$P1_SIZE" -le 1600000000
+          test "$P2_SIZE" -le 1600000000
+
+          echo "Verifying round-trip decompression..."
+          cat satlib-agent-v1.0.0.pkg.part1 satlib-agent-v1.0.0.pkg.part2 | gzip -dc > roundtrip.gguf
+          RT_SHA=$(sha256sum roundtrip.gguf | awk '{print $1}')
+          test "$RT_SHA" = "$EXPECTED_SHA"
+          rm -f roundtrip.gguf satlib-agent.gguf satlib-agent-v1.0.0.gguf.gz
+
+          echo "Uploading parts to GitHub Release $RELEASE_TAG..."
+          gh release upload "$RELEASE_TAG" \
+            satlib-agent-v1.0.0.pkg.part1 \
+            satlib-agent-v1.0.0.pkg.part2 \
+            -R "${{ github.repository }}" \
+            --clobber
+
+          cat <<EOF > parts_meta.json
+          {
+            "model_id": "satlib-agent",
+            "model_version": "1.0.0",
+            "target_filename": "satlib-agent.gguf",
+            "extracted_size_bytes": $EXPECTED_SIZE,
+            "extracted_sha256": "$EXPECTED_SHA",
+            "compression": "gzip",
+            "parts": [
+              {
+                "name": "satlib-agent-v1.0.0.pkg.part1",
+                "url": "https://github.com/Satourihassene/my-download-server/releases/download/$RELEASE_TAG/satlib-agent-v1.0.0.pkg.part1",
+                "sha256": "$P1_SHA",
+                "size_bytes": $P1_SIZE
+              },
+              {
+                "name": "satlib-agent-v1.0.0.pkg.part2",
+                "url": "https://github.com/Satourihassene/my-download-server/releases/download/$RELEASE_TAG/satlib-agent-v1.0.0.pkg.part2",
+                "sha256": "$P2_SHA",
+                "size_bytes": $P2_SIZE
+              }
+            ]
+          }
+          EOF
+          cat parts_meta.json
+          cat parts_meta.json >> "$GITHUB_STEP_SUMMARY"
