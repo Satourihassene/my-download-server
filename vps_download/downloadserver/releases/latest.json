@@ -1,7 +1,9 @@
 {
+  "app": "satlibskill",
   "version": "3.1.0",
   "min_required_version": "3.1.0",
   "critical": true,
+  "filename": "satlibskill_latest.zip",
   "release_notes": "v3.1.0: Hard Private/Global memory isolation, 2-Layer satlib-agent (immutable base + updatable LoRA adapter), Prompt Studio Task Context & dual AgentMode.",
   "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.0/satlibskill_latest.zip",
   "sha256": "889e3f696590390f763cbc18daebac6dc4720e1ecb72ad88054174e4c242afa5",
