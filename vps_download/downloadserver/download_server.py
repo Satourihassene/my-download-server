@@ -47,13 +47,18 @@ def get_latest_release(request: Request):
         if (request.headers.get("x-forwarded-proto") == "https" or ".onrender.com" in base_url) and base_url.startswith("http://"):
             base_url = "https://" + base_url[len("http://"):]
     filename = manifest.get("filename", "satlibskill_latest.zip")
+    existing_dl_url = str(manifest.get("download_url") or "").strip()
+    if existing_dl_url.startswith("https://"):
+        resolved_download_url = existing_dl_url
+    else:
+        resolved_download_url = f"{base_url}/downloads/{filename}"
     payload = {
         "app": manifest.get("app", "satlibskill"),
         "version": manifest.get("version", "2.4.0"),
         "critical": bool(manifest.get("critical", False)),
         "min_required_version": manifest.get("min_required_version", manifest.get("version", "2.4.0")),
         "filename": filename,
-        "download_url": f"{base_url}/downloads/{filename}",
+        "download_url": resolved_download_url,
         "sha256": manifest["sha256"],
         "size_bytes": manifest["size_bytes"],
     }

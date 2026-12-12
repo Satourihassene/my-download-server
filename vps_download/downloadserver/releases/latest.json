@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.5",
-  "min_required_version": "3.1.5",
+  "version": "3.1.6",
+  "min_required_version": "3.1.6",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.5: 4-worker parallel 16 MiB Range engine, QLockFile sync guard, alternate storage folder recovery, updater_error.log, and local GGUF import.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.5/satlibskill_latest.zip",
-  "sha256": "de79128d06c461ba8a51ab501b70029207360560e92d0db6735afaf423e485c9",
-  "size_bytes": 53521964,
+  "release_notes": "v3.1.6: Selective memory injection (Select UI), DELETE private memory ACL, dynamic Layer 3 all-skills thinking kernel, Job Object cleanup, atomic state.json, and HTTP 401/JSON hardening.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.6/satlibskill_latest.zip",
+  "sha256": "fd379283cbeaa8ff5b5cd2a22c4cedfca60b927bb346020ff17cbe5acc7044f9",
+  "size_bytes": 52526009,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,5 +33,5 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "6e8da18275f31e145e6317f43ec1a46842930b53cb69a4b9ec9c57d33a6170536bc73615c1f98cfc650828de0794c2d0f5475e1467cb7e6bbfe306bc406d8e06"
+  "ed25519_sig": "e19bd6e8c09027f51be213764d56292b5ba8ffa8366b3c74d665254bb6d78016dcbfe460e51cd62e461a4715931b9c5391a38c58fd7be80d089486333405950f"
 }
