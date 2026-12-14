@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.8",
-  "min_required_version": "3.1.8",
+  "version": "3.1.9",
+  "min_required_version": "3.1.9",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.8: Two-System Enforcer (Base + independent Satourihassene/base-agent), mandatory agent update when installed, and Remove-to-Base-Only escape.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.8/satlibskill_latest.zip",
-  "sha256": "35a5c58449a0c8d91ad58930326d6353cc5adacc8dbf65230338cb661157aec8",
-  "size_bytes": 52537414,
+  "release_notes": "v3.1.9: Windows DPAPI Remember me, Share Private Memory to Shared Knowledge, and Selected Memory Context Injection in Generated Prompt Preview.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.9/satlibskill_latest.zip",
+  "sha256": "678af801411c5d7c5fdb03fff91ba89ba98888f6774c8220da4731007e83c394",
+  "size_bytes": 52548701,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,7 +33,7 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "5a184913b32303f156f99cf9106dd4c2a9d0a41f6ed92f51bb8b076aa9a148b88cf7e3b4f62cf9d09dcc3c752666d1a3cf6c3c1503a20fda1858dc19c62d1806",
+  "ed25519_sig": "add273b48da0c77af938f5287dff627602f80533c853deb68bb872dc6f1efa80798ce99e96e436c1067912878f9568ed598c4f86ff1f32fd013dbfdcebe4d908",
   "base_agent_repo": "Satourihassene/base-agent",
   "agent_manifest_endpoint": "/api/agent/releases/latest"
 }
