@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.6",
-  "min_required_version": "3.1.6",
+  "version": "3.1.7",
+  "min_required_version": "3.1.7",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.6: Selective memory injection (Select UI), DELETE private memory ACL, dynamic Layer 3 all-skills thinking kernel, Job Object cleanup, atomic state.json, and HTTP 401/JSON hardening.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.6/satlibskill_latest.zip",
-  "sha256": "fd379283cbeaa8ff5b5cd2a22c4cedfca60b927bb346020ff17cbe5acc7044f9",
-  "size_bytes": 52526009,
+  "release_notes": "v3.1.7: Fix short-task sanitizer (snake game), OAuth PKCE/userinfo hardening, sc1 revocation, Data Fence, thinking-kernel budget, QTimer polling, RedirectGuard, and error styling.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.7/satlibskill_latest.zip",
+  "sha256": "0eb15a84b02f6161c9cc52ca85518aab39e852426429c198d766db3dc11982f3",
+  "size_bytes": 52528011,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,5 +33,5 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "e19bd6e8c09027f51be213764d56292b5ba8ffa8366b3c74d665254bb6d78016dcbfe460e51cd62e461a4715931b9c5391a38c58fd7be80d089486333405950f"
+  "ed25519_sig": "c24fc1ca66a068e71d321eca5ce026a1b45669f0cbc898121c547347a6e16c72210dbc3be17db20fe1864407ae6ab2e216ad825947b2abf182855e0963cf220c"
 }
