@@ -1,0 +1,33 @@
+{
+  "repo": "Satourihassene/base-agent",
+  "agent_version": "1.0.0",
+  "min_required_agent_version": "1.0.0",
+  "min_required_base_version": "3.1.8",
+  "mandatory_update_when_installed": true,
+  "optional_first_install": true,
+  "base_model": {
+    "model_id": "satlib-agent",
+    "model_version": "1.0.0",
+    "target_filename": "satlib-agent.gguf",
+    "extracted_size_bytes": 3106738272,
+    "extracted_sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "compression": "gzip",
+    "parts": [
+      {
+        "name": "satlib-agent-v1.0.0.pkg.part1",
+        "url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.0/satlib-agent-v1.0.0.pkg.part1",
+        "sha256": "82edb001a552c078e00c35cce4f1b4704d10da9633011214c9d500a8a40cc3fc",
+        "size_bytes": 1505288103
+      },
+      {
+        "name": "satlib-agent-v1.0.0.pkg.part2",
+        "url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.0/satlib-agent-v1.0.0.pkg.part2",
+        "sha256": "14ee9e9b9e3dab02c16cc18203f869475b0de7d2a0b99fa5b0f000c7aa792c18",
+        "size_bytes": 1505286056
+      }
+    ]
+  },
+  "lora_adapter": null,
+  "signature_alg": "ed25519",
+  "signature_ed25519": "eec3c5d6928938c58d7af97d234928b300c95c3c0b4e4c97444fe84625a1464744b232a4cf18110a1039c99038178c138ccaa67e2b7b39867ecf78e07cbf2a03"
+}

@@ -2,14 +2,47 @@ import hashlib
 import json
 import os
 import pathlib
-from fastapi import FastAPI, HTTPException, Request
+import time
+import urllib.parse
+import urllib.request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 
-app = FastAPI(title="satlibskill Download Server", version="2.2.0")
+app = FastAPI(title="satlibskill Download Server", version="3.1.8")
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 RELEASES_DIR = BASE_DIR / "releases"
 ALLOWED_FILES = {"satlibskill_latest.zip", "satlibskill_v2.2.zip"}
+BASE_AGENT_REPO = "Satourihassene/base-agent"
+BASE_AGENT_MANIFEST_URL = os.getenv(
+    "BASE_AGENT_MANIFEST_URL",
+    "https://raw.githubusercontent.com/Satourihassene/base-agent/main/releases/agent_latest.json",
+).strip()
+_ALLOWED_AGENT_HOSTS = {"raw.githubusercontent.com", "github.com"}
+_AGENT_CACHE: dict = {"ts": 0.0, "data": None}
+
+
+def _parse_semver(ver: str) -> tuple:
+    parts = []
+    for tok in str(ver or "").strip().lstrip("vV").split(".")[:3]:
+        digits = "".join(ch for ch in tok if ch.isdigit())
+        parts.append(int(digits) if digits else 0)
+    while len(parts) < 3:
+        parts.append(0)
+    return tuple(parts)
+
+
+def _is_allowed_agent_url(url: str) -> bool:
+    try:
+        p = urllib.parse.urlparse(str(url or "").strip())
+    except Exception:
+        return False
+    return (
+        p.scheme.lower() == "https"
+        and p.username is None
+        and p.password is None
+        and (p.hostname or "").lower() in _ALLOWED_AGENT_HOSTS
+    )
 
 
 def _load_manifest() -> dict:
@@ -65,11 +98,68 @@ def get_latest_release(request: Request):
     if manifest.get("signature_alg") and manifest.get("ed25519_sig"):
         payload["signature_alg"] = manifest["signature_alg"]
         payload["ed25519_sig"] = manifest["ed25519_sig"]
+    payload["base_agent_repo"] = BASE_AGENT_REPO
+    payload["agent_manifest_endpoint"] = "/api/agent/releases/latest"
     if manifest.get("agent_model"):
         payload["agent_model"] = manifest["agent_model"]
     if "agent_lora" in manifest:
         payload["agent_lora"] = manifest["agent_lora"]
     return payload
+
+
+@app.get("/api/agent/releases/latest")
+def get_agent_latest_release(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    now = time.time()
+    agent_doc = None
+    if isinstance(_AGENT_CACHE.get("data"), dict) and (now - float(_AGENT_CACHE.get("ts", 0.0))) < 60.0:
+        agent_doc = _AGENT_CACHE["data"]
+
+    if agent_doc is None and _is_allowed_agent_url(BASE_AGENT_MANIFEST_URL):
+        try:
+            req = urllib.request.Request(
+                BASE_AGENT_MANIFEST_URL,
+                headers={"User-Agent": "satlibskill-download-server/3.1.8", "Accept": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=6.0) as resp:
+                if resp.status == 200:
+                    parsed = json.loads(resp.read().decode("utf-8"))
+                    if isinstance(parsed, dict) and parsed.get("agent_version") and parsed.get("signature_ed25519"):
+                        agent_doc = parsed
+                        _AGENT_CACHE["ts"] = now
+                        _AGENT_CACHE["data"] = parsed
+        except Exception:
+            agent_doc = None
+
+    if agent_doc is None:
+        fallback_path = RELEASES_DIR / "agent_latest.json"
+        if fallback_path.exists():
+            try:
+                parsed = json.loads(fallback_path.read_text(encoding="utf-8"))
+                if isinstance(parsed, dict) and parsed.get("agent_version") and parsed.get("signature_ed25519"):
+                    agent_doc = parsed
+            except Exception:
+                agent_doc = None
+
+    if agent_doc is None:
+        raise HTTPException(status_code=503, detail="base-agent manifest temporarily unavailable.")
+
+    # Golden Rule enforcement: Base version must satisfy min_required_base_version
+    try:
+        base_manifest = _load_manifest()
+        base_ver = str(base_manifest.get("version") or "0.0.0")
+        min_req_base = str(agent_doc.get("min_required_base_version") or "0.0.0")
+        if _parse_semver(base_ver) < _parse_semver(min_req_base):
+            raise HTTPException(
+                status_code=426,
+                detail=f"Base version {base_ver} is below min_required_base_version {min_req_base}.",
+            )
+    except HTTPException:
+        raise
+    except Exception:
+        pass
+
+    return agent_doc
 
 
 @app.get("/downloads/{filename}")

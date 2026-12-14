@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.7",
-  "min_required_version": "3.1.7",
+  "version": "3.1.8",
+  "min_required_version": "3.1.8",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.7: Fix short-task sanitizer (snake game), OAuth PKCE/userinfo hardening, sc1 revocation, Data Fence, thinking-kernel budget, QTimer polling, RedirectGuard, and error styling.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.7/satlibskill_latest.zip",
-  "sha256": "0eb15a84b02f6161c9cc52ca85518aab39e852426429c198d766db3dc11982f3",
-  "size_bytes": 52528011,
+  "release_notes": "v3.1.8: Two-System Enforcer (Base + independent Satourihassene/base-agent), mandatory agent update when installed, and Remove-to-Base-Only escape.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.8/satlibskill_latest.zip",
+  "sha256": "35a5c58449a0c8d91ad58930326d6353cc5adacc8dbf65230338cb661157aec8",
+  "size_bytes": 52537414,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,5 +33,7 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "c24fc1ca66a068e71d321eca5ce026a1b45669f0cbc898121c547347a6e16c72210dbc3be17db20fe1864407ae6ab2e216ad825947b2abf182855e0963cf220c"
+  "ed25519_sig": "5a184913b32303f156f99cf9106dd4c2a9d0a41f6ed92f51bb8b076aa9a148b88cf7e3b4f62cf9d09dcc3c752666d1a3cf6c3c1503a20fda1858dc19c62d1806",
+  "base_agent_repo": "Satourihassene/base-agent",
+  "agent_manifest_endpoint": "/api/agent/releases/latest"
 }
