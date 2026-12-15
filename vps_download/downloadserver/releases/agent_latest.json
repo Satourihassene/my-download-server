@@ -1,8 +1,20 @@
 {
   "repo": "Satourihassene/base-agent",
-  "agent_version": "1.0.0",
-  "min_required_agent_version": "1.0.0",
-  "min_required_base_version": "3.1.8",
+  "agent_version": "1.1.0",
+  "min_required_agent_version": "1.1.0",
+  "min_required_base_version": "3.1.11",
+  "architecture_version": "8-layer-v1",
+  "system_prompt_version": "1.0.0",
+  "layers": [
+    "origin_model",
+    "system_prompt",
+    "source_skills",
+    "rag",
+    "rbac",
+    "guardrails",
+    "semantic_cache_and_routing",
+    "observability"
+  ],
   "mandatory_update_when_installed": true,
   "optional_first_install": true,
   "base_model": {
@@ -29,5 +41,5 @@
   },
   "lora_adapter": null,
   "signature_alg": "ed25519",
-  "signature_ed25519": "eec3c5d6928938c58d7af97d234928b300c95c3c0b4e4c97444fe84625a1464744b232a4cf18110a1039c99038178c138ccaa67e2b7b39867ecf78e07cbf2a03"
+  "signature_ed25519": "f4a2354c0d6757bbbba44ea381776b2540eb8c7853c6529ccee34fbb5047cc34e422dae84480c634b758d83942984a86446ba0c54b2988dacb019aba368e6905"
 }

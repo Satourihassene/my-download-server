@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.10",
-  "min_required_version": "3.1.10",
+  "version": "3.1.11",
+  "min_required_version": "3.1.11",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.10: OSDA-verified Windows DPAPI Remember me persistence (exact session schema, %LOCALAPPDATA%\\satlibskill\\session.dpapi, QTimer::singleShot(0) auto-login, non-401 network resilience).",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.10/satlibskill_latest.zip",
-  "sha256": "88899584f9c073f9c7e4fa7268823ea64f49868401a8193e866d3a1b72460034",
-  "size_bytes": 52549723,
+  "release_notes": "v3.1.11: Additive 8-Layer AI Architecture (Origin Model, Versioned System Prompt, Thinking Kernel Skills, Pre-Retrieval ACL RAG, RBAC Gate, Input/Output Guardrails, RBAC-Partitioned Semantic Cache & Model Router, Private/General Observability) + Smart-Update Guard.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.11/satlibskill_latest.zip",
+  "sha256": "3d6dcbd1f2ac95f01c7231acfb8d9379dd21aa4dccad089f598e6b5bfb3ee99a",
+  "size_bytes": 52571922,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,7 +33,7 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "4e9d52293e4dbcf656eed9ed98cfcf8f4e1f459183f0ae0b2699e19f855fad392f05341e00d715f534385bb9708d35061509504499fed0292cae3d3730db3a08",
+  "ed25519_sig": "26c86be76910f9e5e949ebb94421c7a63d56b4386e9a04bfbfd10683aa6cae576ee8e36b44a9bdfc756e0e4f948ed8858852d063827920040fa2ad1e1a5c6d00",
   "base_agent_repo": "Satourihassene/base-agent",
   "agent_manifest_endpoint": "/api/agent/releases/latest"
 }
