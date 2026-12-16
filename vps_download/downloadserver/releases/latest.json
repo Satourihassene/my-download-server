@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.12",
-  "min_required_version": "3.1.12",
+  "version": "3.1.13",
+  "min_required_version": "3.1.13",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.12: Additive Daily Assistant Q&A tab (8-Layer Pipeline + System Tray notifications + Base-only fallback) and Observability tab (Private local JSONL + General server summary).",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.12/satlibskill_latest.zip",
-  "sha256": "d1e7ef57ff1826918ef772b5576b62ea115f04a433bd99be6d37bef4a9845cc6",
-  "size_bytes": 52597970,
+  "release_notes": "v3.1.13: Complete architectural isolation of Daily Assist (/api/daily/prepare + DailyAssistantQA) from Prompt Studio (general-prompt-master + Task Context), with clear daily_assist vs prompt_studio observability routing.",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.13/satlibskill_latest.zip",
+  "sha256": "735f6f2a1eee5c8950c5deafefda53f5032140cede720cf17e0157c01fd4db07",
+  "size_bytes": 52601580,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,7 +33,7 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "f09d34b4ad3ae307b6510b93fd67886d2dad109cd97400abcd3cd27c2d57db63064f2d784b558acca9151e61e93914d76e2066b8aa40b5cf7d4e155cef640208",
+  "ed25519_sig": "e0c4ef1726eb0a950faeefad2fa2137c35830a76977708067a190e15efdddba099cce08ec2b564431b692014428d275222659616e313446db66649b2011dd800",
   "base_agent_repo": "Satourihassene/base-agent",
   "agent_manifest_endpoint": "/api/agent/releases/latest"
 }
