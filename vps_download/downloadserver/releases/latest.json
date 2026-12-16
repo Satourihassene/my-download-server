@@ -1,13 +1,13 @@
 {
   "app": "satlibskill",
-  "version": "3.1.11",
-  "min_required_version": "3.1.11",
+  "version": "3.1.12",
+  "min_required_version": "3.1.12",
   "critical": true,
   "filename": "satlibskill_latest.zip",
-  "release_notes": "v3.1.11: Additive 8-Layer AI Architecture (Origin Model, Versioned System Prompt, Thinking Kernel Skills, Pre-Retrieval ACL RAG, RBAC Gate, Input/Output Guardrails, RBAC-Partitioned Semantic Cache & Model Router, Private/General Observability) + Smart-Update Guard.",
-  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.11/satlibskill_latest.zip",
-  "sha256": "3d6dcbd1f2ac95f01c7231acfb8d9379dd21aa4dccad089f598e6b5bfb3ee99a",
-  "size_bytes": 52571922,
+  "release_notes": "v3.1.12: Additive Daily Assistant Q&A tab (8-Layer Pipeline + System Tray notifications + Base-only fallback) and Observability tab (Private local JSONL + General server summary).",
+  "download_url": "https://github.com/Satourihassene/my-download-server/releases/download/v3.1.12/satlibskill_latest.zip",
+  "sha256": "d1e7ef57ff1826918ef772b5576b62ea115f04a433bd99be6d37bef4a9845cc6",
+  "size_bytes": 52597970,
   "agent_model": {
     "model_id": "satlib-agent",
     "model_version": "1.0.0",
@@ -33,7 +33,7 @@
   },
   "agent_lora": null,
   "signature_alg": "ed25519",
-  "ed25519_sig": "26c86be76910f9e5e949ebb94421c7a63d56b4386e9a04bfbfd10683aa6cae576ee8e36b44a9bdfc756e0e4f948ed8858852d063827920040fa2ad1e1a5c6d00",
+  "ed25519_sig": "f09d34b4ad3ae307b6510b93fd67886d2dad109cd97400abcd3cd27c2d57db63064f2d784b558acca9151e61e93914d76e2066b8aa40b5cf7d4e155cef640208",
   "base_agent_repo": "Satourihassene/base-agent",
   "agent_manifest_endpoint": "/api/agent/releases/latest"
 }
